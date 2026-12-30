@@ -11,6 +11,7 @@ namespace bm{
         using Cypher::fileencryption;
         using Cypher::filedecryption;
 
+        Vigenere();
         Vigenere(std::string b);
 
         std::string encryption(const std::string& text) const override;

@@ -11,6 +11,7 @@ namespace bm{
         using Cypher::fileencryption;
         using Cypher::filedecryption;
     
+        Caesar();
         Caesar(int a);
 
         std::string encryption(const std::string& text) const override;

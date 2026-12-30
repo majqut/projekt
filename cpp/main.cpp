@@ -3,7 +3,7 @@
 #include "../hpp/Vinegere.hpp"
 
 int main(){
-    Vigenere cezar("pies");
+    bm::Vigenere cezar("pies");
     
 
     cezar.filedecryption("../a.txt", "../b.txt");

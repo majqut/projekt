@@ -2,6 +2,8 @@
 #include <stdexcept>
 
 namespace bm{
+
+    XOR::XOR():m_key("key"){}
     XOR::XOR(std::string b):m_key(b){
         if (m_key.empty()){
             throw std::invalid_argument("XOR key cannot be empty");

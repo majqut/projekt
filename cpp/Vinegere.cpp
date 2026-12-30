@@ -1,7 +1,13 @@
 #include "../hpp/Vinegere.hpp"
+#include <stdexcept>
 
 namespace bm{
-    Vigenere::Vigenere(std::string b):m_key(b){}
+    Vigenere::Vigenere():m_key("key"){}
+    Vigenere::Vigenere(std::string b):m_key(b){
+        if (m_key.empty()){
+            throw std::invalid_argument("Vigenere key cannot be empty");
+        }
+    }
 
     std::string Vigenere::encryption(const std::string& text) const {
         std::string result = text;

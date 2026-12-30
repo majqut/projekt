@@ -10,6 +10,7 @@ namespace bm{
         using Cypher::fileencryption;
         using Cypher::filedecryption;
 
+        XOR();
         XOR(std::string b);
 
         std::string encryption(const std::string& text) const override;
