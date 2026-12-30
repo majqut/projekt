@@ -16,7 +16,7 @@ namespace bm{
         int shift = 0;
         for (auto&i:result){
             b = a % m_key.size();
-            shift = shiftLetter(m_key[b], 0)-'a';
+            shift = m_key[b] - ' ';
             i = shiftLetter(i, shift);
             a += 1;
         }
@@ -30,7 +30,7 @@ namespace bm{
         int shift = 0;
         for (auto&i:result){
             b = a % m_key.size();
-            shift = shiftLetter(m_key[b], 0)-'a';
+            shift = m_key[b] - ' ';
             i = shiftLetter(i, -shift);
             a += 1;
         }
