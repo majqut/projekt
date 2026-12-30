@@ -11,14 +11,29 @@ namespace bm{
     }
 
     std::string XOR::encryption(const std::string& text) const {
-        std::string result = text;
-        std::size_t a = 0;
-        for (auto&i:result){
-            i = i ^ m_key[a % m_key.size()];
-            a += 1;
+    std::string result = text;
+    std::size_t a = 0;
+
+    constexpr int asciiSize = '~' - ' ' + 1;
+
+    for (auto&i:result){
+
+        if (i >= ' ' && i <= '~'){
+            unsigned char key = m_key[a % m_key.size()];
+            int mask = (key % 31) + 1;
+
+            int pos = (i - ' ') ^ mask;
+
+            if (pos < asciiSize){
+                i = pos + ' ';
+            }
         }
-        return result;
+
+        a += 1;
     }
+
+    return result;
+}
 
     std::string XOR::decryption(const std::string& cypher) const {
         return encryption(cypher);

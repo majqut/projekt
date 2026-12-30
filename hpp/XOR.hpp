@@ -4,8 +4,10 @@
 
 namespace bm{
 
-      /**
-     * @brief XOR cipher using a byte key.
+    /**
+     * @brief Modified XOR cipher operating on printable ASCII characters.
+     * @details Characters outside the printable ASCII range remain unchanged.
+     * Results outside the allowed range are left unchanged to preserve reversibility.
      */
     class XOR:public Cypher{
     private:
@@ -31,9 +33,10 @@ namespace bm{
         XOR(std::string b);
 
         /**
-         * @brief Applies XOR to each data byte with the corresponding key byte.
-         * @param text Data to encrypt.
-         * @return Encrypted bytes, including non-printable characters.
+         * @brief Encrypts printable ASCII characters using a bounded XOR operation.
+         * @param text Text to encrypt.
+         * @return Encrypted text containing characters from the printable ASCII range
+         *         and unchanged characters outside this range.
          */
         std::string encryption(const std::string& text) const override;
 
