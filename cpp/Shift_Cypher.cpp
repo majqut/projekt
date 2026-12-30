@@ -2,12 +2,13 @@
 
 namespace bm{
     char Shift::shiftLetter(char letter, int shift_Number) const {
-        int offset = ((shift_Number % 95)+95) % 95;
+        constexpr int asciiSize = '~' - ' ' + 1;
+        int offset = ((shift_Number % asciiSize)+asciiSize) % asciiSize;
 
         if (letter>=' ' && letter<='~') {
             int pos = offset + letter;
             if (pos>'~'){
-                pos -= 95;
+                pos -= asciiSize;
             }
             return pos;
         }
